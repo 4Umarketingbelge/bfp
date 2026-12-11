@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Итоги · Первенство РБ по армейскому рукопашному бою · Минск 2026</title>
+<meta name="description" content="Официальные итоги первенства Республики Беларусь по армейскому рукопашному бою. Минск, 3–4 октября 2026: победители, сетки, медальный зачёт клубов.">
+<meta property="og:title" content="Итоги · Первенство РБ по армейскому рукопашному бою · Минск 2026">
+<meta property="og:description" content="Победители, сетки и медальный зачёт клубов.">
+<meta property="og:image" content="/img/gallery/minsk-2026/13.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { heading: ['Oswald','sans-serif'], body: ['Manrope','sans-serif'] },
+  colors: { bpf: { bg:'#0a0a0a', gold:'#d4af37', goldHover:'#f1c94f', text:'#f0f0f0', muted:'#a3a3a3' } }
+}}}
+</script>
+<style>
+  body { background:#0a0a0a; color:#f0f0f0; font-family:'Manrope',sans-serif;
+         background-image: radial-gradient(circle at 50% 0%, #1c1a14 0%, #0a0a0a 60%); background-attachment:fixed; overflow-x:hidden; }
+  h1,h2,h3,h4,.font-heading { font-family:'Oswald',sans-serif; text-transform:uppercase; }
+  .card { background:rgba(26,26,26,.62); border:1px solid rgba(255,255,255,.06); border-radius:1.25rem;
+          backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .gold-text { background:linear-gradient(90deg,#d4af37,#fff1b8 45%,#d4af37 90%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .gold-line { background:linear-gradient(90deg,transparent,#d4af37,transparent); height:1px; }
+
+  .coin { width:2rem; height:2rem; border-radius:9999px; display:inline-flex; align-items:center; justify-content:center;
+          font-family:'Oswald'; font-weight:700; font-size:.9rem; color:#1a1406; flex-shrink:0;
+          box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.45), 0 4px 14px rgba(0,0,0,.45); }
+  .coin.g { background:radial-gradient(circle at 35% 30%,#fff3b0,#e2b93b 45%,#9c7a17); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.5), 0 0 18px rgba(212,175,55,.45); }
+  .coin.s { background:radial-gradient(circle at 35% 30%,#ffffff,#c9ced6 45%,#7d838c); }
+  .coin.b { background:radial-gradient(circle at 35% 30%,#ffd9b3,#c98a4b 45%,#7a4a1e); }
+
+  .step { overflow-wrap:anywhere; border-radius:.9rem .9rem .35rem .35rem; position:relative; overflow:hidden; }
+  .step.g { background:linear-gradient(180deg,rgba(212,175,55,.28),rgba(212,175,55,.05)); border:1px solid rgba(212,175,55,.55); box-shadow:0 0 40px -12px rgba(212,175,55,.55); }
+  .step.s { background:linear-gradient(180deg,rgba(201,206,214,.16),rgba(201,206,214,.03)); border:1px solid rgba(201,206,214,.3); }
+  .step.b { background:linear-gradient(180deg,rgba(201,138,75,.18),rgba(201,138,75,.03)); border:1px solid rgba(201,138,75,.35); }
+  .step.g::before { content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 30%,rgba(255,240,180,.18) 50%,transparent 70%); transform:translateX(-100%); animation:shine 4.5s ease-in-out infinite; }
+  @keyframes shine { 0%,55% { transform:translateX(-100%);} 100% { transform:translateX(100%);} }
+
+  .bout { border:1px solid rgba(255,255,255,.07); border-radius:.75rem; overflow:hidden; background:rgba(0,0,0,.35); }
+  .bout-row { display:flex; align-items:center; gap:.6rem; padding:.55rem .75rem; min-height:2.6rem; }
+  .bout-row + .bout-row { border-top:1px solid rgba(255,255,255,.06); }
+  .bout-row.win { background:linear-gradient(90deg,rgba(212,175,55,.2),rgba(212,175,55,.02)); box-shadow: inset 3px 0 0 #d4af37; }
+  .bout-row.win .nm { color:#fff; font-weight:700; }
+  .bout-row.lose .nm { color:#8a8a8a; }
+  .bout-row.bye .nm { color:#5c5c5c; font-style:italic; }
+  .club { font-size:.68rem; color:#8f8f8f; letter-spacing:.04em; }
+  .tick { color:#d4af37; margin-left:auto; flex-shrink:0; }
+
+  .bracket { display:grid; grid-template-columns: minmax(0,1fr) 2.2rem minmax(0,1fr) 2.2rem minmax(0,.8fr); align-items:center; }
+  @media (max-width: 640px) { .bracket { grid-template-columns: minmax(0,1fr) .9rem minmax(0,1fr); } .bracket > :nth-child(4), .bracket > :nth-child(5) { display:none; } }
+  .conn { position:relative; height:100%; }
+  .conn::before { content:""; position:absolute; left:0; right:50%; top:25%; bottom:25%; border:1px solid rgba(212,175,55,.45); border-left:0; border-radius:0 .5rem .5rem 0; }
+  .conn::after { content:""; position:absolute; left:50%; right:0; top:50%; border-top:1px solid rgba(212,175,55,.45); }
+  .conn1 { position:relative; }
+  .conn1::after { content:""; position:absolute; left:0; right:0; top:50%; border-top:1px solid rgba(212,175,55,.6); }
+
+  .tab { transition:all .2s; }
+  .tab.on { background:#d4af37; color:#0a0a0a; border-color:#d4af37; box-shadow:0 0 24px -6px rgba(212,175,55,.7); }
+  .fade-in { animation:fade .45s ease both; }
+  @keyframes fade { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:none; } }
+  ::-webkit-scrollbar { width:6px; height:6px; } ::-webkit-scrollbar-track { background:#0a0a0a; } ::-webkit-scrollbar-thumb { background:#333; border-radius:4px; } ::-webkit-scrollbar-thumb:hover { background:#d4af37; }
+</style>
+</head>
+<body class="antialiased">
+
+<nav class="relative z-10 w-full px-5 sm:px-8 py-5 flex justify-between items-center gap-4 max-w-[1280px] mx-auto">
+  <a href="/" class="group inline-flex items-center gap-3 min-w-0" aria-label="На главную">
+    <span class="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-white group-hover:bg-bpf-gold group-hover:text-black group-hover:border-bpf-gold transition-colors shrink-0">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </span>
+    <svg class="w-10 h-5 sm:w-12 sm:h-6 rounded-[3px] ring-1 ring-white/15 shrink-0" viewBox="0 0 1200 600" role="img" aria-label="Флаг Республики Беларусь">
+      <defs><pattern id="by-ornament" x="0" y="0" width="133" height="150" patternUnits="userSpaceOnUse"><rect width="133" height="150" fill="#fff"/><polygon points="66.5,12 118,75 66.5,138 15,75" fill="#C8313E"/><polygon points="66.5,38 96,75 66.5,112 37,75" fill="#fff"/><polygon points="66.5,58 80,75 66.5,92 53,75" fill="#C8313E"/><polygon points="66.5,-10 80,0 66.5,10 53,0" fill="#C8313E"/><polygon points="66.5,140 80,150 66.5,160 53,150" fill="#C8313E"/><rect x="4" y="0" width="8" height="150" fill="#C8313E"/><rect x="121" y="0" width="8" height="150" fill="#C8313E"/></pattern></defs>
+      <rect width="1200" height="400" fill="#C8313E"/><rect y="400" width="1200" height="200" fill="#4AA657"/><rect width="133" height="600" fill="url(#by-ornament)"/>
+    </svg>
+    <span class="font-heading uppercase tracking-[.08em] text-[11px] sm:text-xs text-white/85 group-hover:text-bpf-gold transition-colors truncate" data-t="nav_home">На главную федерации</span>
+  </a>
+  <div class="flex gap-2 bg-white/5 p-1 rounded-lg border border-white/10 shrink-0">
+    <button id="btn-lang-ru" class="text-xs font-bold px-3 py-1.5 rounded transition-colors uppercase">RU</button>
+    <button id="btn-lang-en" class="text-xs font-bold px-3 py-1.5 rounded transition-colors uppercase">EN</button>
+  </div>
+</nav>
+
+<header class="relative overflow-hidden -mt-[76px] pt-[76px]">
+  <div class="absolute inset-0 bg-cover bg-center opacity-35" style="background-image:url('/img/gallery/minsk-2026/13.jpg')"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/75 to-[#0a0a0a]"></div>
+  <div class="relative max-w-[1280px] mx-auto px-5 sm:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <div class="inline-flex items-center gap-2 mb-5 bg-black/50 backdrop-blur px-4 py-2 rounded-full border border-bpf-gold/30">
+      <span class="w-2 h-2 rounded-full bg-bpf-gold shadow-[0_0_10px_#d4af37]"></span>
+      <span class="text-[11px] font-bold tracking-[.2em] uppercase text-bpf-gold" data-t="badge">Официальные итоги</span>
+    </div>
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] max-w-4xl" data-t="title">Первенство Республики Беларусь<br><span class="gold-text">по армейскому рукопашному бою</span></h1>
+    <p class="mt-4 text-bpf-muted text-sm sm:text-base flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span class="text-white font-semibold" data-t="date">3–4 октября 2026</span><span class="text-bpf-gold">◆</span><span data-t="city">г. Минск</span><span class="text-bpf-gold">◆</span><span data-t="ages">юноши 8–15 лет</span>
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="/#gallery" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-bpf-gold/50 text-bpf-gold hover:bg-bpf-gold hover:text-black transition-colors text-xs font-bold uppercase tracking-wider">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span data-t="photos">Фото с турнира</span>
+      </a>
+    </div>
+    <div id="stats" class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl"></div>
+  </div>
+</header>
+
+<main class="max-w-[1280px] mx-auto px-5 sm:px-8 pb-20 space-y-10">
+  <section class="card p-5 sm:p-8">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+      <div>
+        <span class="text-bpf-gold text-xs tracking-[.2em] uppercase font-bold" data-t="medals_sub">Медальный зачёт</span>
+        <h2 class="text-2xl sm:text-3xl text-white mt-1" data-t="medals_title">Командный рейтинг клубов</h2>
+      </div>
+      <p class="text-xs text-bpf-muted" data-t="medals_sort">Сортировка: золото → серебро → бронза</p>
+    </div>
+    <div id="standings" class="grid grid-cols-[minmax(0,1fr)] gap-2"></div>
+  </section>
+
+  <section>
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-bpf-gold text-xs tracking-[.2em] uppercase font-bold" data-t="res_sub">Сетки и протоколы</span>
+        <h2 class="text-2xl sm:text-3xl text-white mt-1" data-t="res_title">Результаты по категориям</h2>
+      </div>
+      <div id="tabs" class="flex flex-wrap gap-2"></div>
+    </div>
+    <div id="cats" class="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-5 sm:gap-6"></div>
+  </section>
+</main>
+
+<footer class="border-t border-white/5 py-8 px-5 text-center">
+  <a href="/" class="inline-flex items-center gap-2 text-bpf-gold hover:text-bpf-goldHover text-xs font-bold uppercase tracking-wider mb-3" data-t="back">← Вернуться на главную</a>
+  <p class="text-xs text-bpf-muted" data-t="footer">© 2026 МСОО «Белорусская федерация армейского рукопашного боя и современного панкратиона»</p>
+</footer>
+
+<script>
+// ---------- DATA (transcribed from the competition protocols) ----------
+const AK = 'Академия ММА Молодечно', Z = 'ЗУБР', ZH = 'ЗСЕ Жлобин', K612 = '6х12', SP = 'Спарта', OSH = 'Ошмяны', MF = 'МФИТ';
+const P = (n, c) => ({ n, c: c || '' });
+// w: [kind, kg]  kind: 'to' = до, 'over' = свыше
+const DATA = [
+ { age: '8–9', cats: [
+   { w: ['to', 25], type: 'rr', p: [P('Кураро Платон', AK), P('Акулич Марк', ZH), P('Зубко Александр', K612)], places: ['Кураро Платон','Зубко Александр','Акулич Марк'] },
+   { w: ['to', 28], type: 'final', p: [P('Петрович Максим', Z), P('Мацукевич Давид', K612)], places: ['Петрович Максим','Мацукевич Давид'] },
+   { w: ['to', 34], type: 'final', p: [P('Столбунов Захар', ZH), P('Юшкевич Дмитрий', SP)], places: ['Столбунов Захар','Юшкевич Дмитрий'] },
+   { w: ['to', 37], type: 'bracket', sf: [[P('Таратута Тихон', AK), P('Капуза Илья', Z)], [P('Матарас Макар', ZH), P('Андрейчук Максим', Z)]], places: ['Таратута Тихон','Андрейчук Максим','Матарас Макар'] },
+   { w: ['to', 41], type: 'rr', p: [P('Акулич Максим', ZH), P('Шутко Егор', Z), P('Грибчук Александр', K612)], places: ['Шутко Егор','Грибчук Александр','Акулич Максим'] },
+   { w: ['over', 41], type: 'final', p: [P('Евтухович Евгений', Z), P('Цикунова Ульяна', 'СШ №182')], places: ['Евтухович Евгений','Цикунова Ульяна'] },
+ ]},
+ { age: '10–11', cats: [
+   { w: ['to', 31], type: 'bracket', sf: [[P('Довляшевич Максим'), P('Пилипчук Иван')], [P('Байбак Кирилл'), P('Зарапин Иван')]], places: ['Зарапин Иван','Пилипчук Иван','Байбак Кирилл'] },
+   { w: ['to', 34], type: 'rr', p: [P('Сапрыкин Марк', Z), P('Коцюба Стефан', Z), P('Сергеев Никита', Z)], places: ['Коцюба Стефан','Сапрыкин Марк','Сергеев Никита'] },
+   { w: ['to', 41], type: 'rr', p: [P('Шпак Воислав', ZH), P('Петухов Михаил', Z), P('Шпендик Алексей', Z)], places: ['Петухов Михаил','Шпак Воислав','Шпендик Алексей'] },
+   { w: ['to', 45], type: 'rr', p: [P('Куницкий Тигран', AK), P('Еремейчик Егор', K612), P('Жуковский Артём', OSH)], places: ['Куницкий Тигран','Еремейчик Егор','Жуковский Артём'] },
+   { w: ['to', 50], type: 'rr', p: [P('Дрозд Константин', OSH), P('Мартынков Владимир', Z), P('Каллаур Демид', Z)], places: ['Каллаур Демид','Дрозд Константин','Мартынков Владимир'] },
+   { w: ['over', 50], type: 'final', p: [P('Миксюк Илья', MF), P('Андрусевич Максим', Z)], places: ['Андрусевич Максим','Миксюк Илья'] },
+ ]},
+ { age: '12–13', cats: [
+   { w: ['to', 41], type: 'bracket', sf: [[P('Ковалицкий Тимофей'), P('Волк Роман')], [P('Руманчик Семён'), P('Дарчик Давид')]], places: ['Волк Роман','Дарчик Давид','Руманчик Семён'] },
+   { w: ['to', 45], type: 'rr', p: [P('Сокол Илья', AK), P('Пирогов Тимофей', K612), P('Калишук Кирилл', K612)], places: ['Калишук Кирилл','Сокол Илья','Пирогов Тимофей'] },
+   { w: ['to', 50], type: 'rr', p: [P('Садовский Александр', MF), P('Охремук Глеб', MF), P('Черетович Никита', K612)], places: ['Черетович Никита','Охремук Глеб','Садовский Александр'] },
+   { w: ['over', 60], type: 'rr', p: [P('Куриленко Михаил', ZH), P('Янчик Тимофей', Z), P('Зданович Матвей', MF)], places: ['Куриленко Михаил','Янчик Тимофей','Зданович Матвей'] },
+ ]},
+ { age: '14–15', cats: [
+   { w: ['to', 40], type: 'final', p: [P('Храмович Роман', SP), P('Руманчик Семён', Z)], places: ['Руманчик Семён','Храмович Роман'] },
+   { w: ['to', 50], type: 'rr', p: [P('Емельянов Никита', Z), P('Сукач Матвей', K612), P('Сукач Макар', K612)], places: ['Емельянов Никита','Сукач Матвей','Сукач Макар'] },
+ ]},
+];
+
+// ---------- i18n ----------
+const T = {
+  ru: {
+    nav_home: 'На главную федерации', badge: 'Официальные итоги',
+    title: 'Первенство Республики Беларусь<br><span class="gold-text">по армейскому рукопашному бою</span>',
+    date: '3–4 октября 2026', city: 'г. Минск', ages: 'юноши 8–15 лет', photos: 'Фото с турнира',
+    medals_sub: 'Медальный зачёт', medals_title: 'Командный рейтинг клубов', medals_sort: 'Сортировка: золото → серебро → бронза',
+    res_sub: 'Сетки и протоколы', res_title: 'Результаты по категориям',
+    back: '← Вернуться на главную', footer: '© 2026 МСОО «Белорусская федерация армейского рукопашного боя и современного панкратиона»',
+    st_ages: 'возрастные группы', st_cats: 'весовых категорий', st_ath: 'спортсменов', st_clubs: 'клубов', total: 'всего',
+    years: 'лет', wcat: 'Весовая категория', to: 'до', over: 'св.', kg: 'кг',
+    rr: 'Круговая система', bracket: 'Олимпийская система', final: 'Финал', flow: 'Ход поединков',
+    part: n => n + ' ' + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'участника' : 'участников'),
+    r1: '1 круг', r2: '2 круг', r3: '3 круг', semi: '1/2 финала', bronze: 'Бой за 3 место', champ: 'Чемпион', bye: 'свободен',
+    rr_note: 'Круговая система: каждый с каждым. Третий участник в круге отдыхает.',
+  },
+  en: {
+    nav_home: 'Federation home', badge: 'Official results',
+    title: 'Belarus Youth Championship<br><span class="gold-text">in Army Hand-to-Hand Combat</span>',
+    date: '3–4 October 2026', city: 'Minsk', ages: 'ages 8–15', photos: 'Tournament photos',
+    medals_sub: 'Medal standings', medals_title: 'Club ranking', medals_sort: 'Sorted by gold → silver → bronze',
+    res_sub: 'Brackets & protocols', res_title: 'Results by category',
+    back: '← Back to home page', footer: '© 2026 Belarusian Federation of Army Hand-to-Hand Combat and Modern Pankration',
+    st_ages: 'age groups', st_cats: 'weight categories', st_ath: 'athletes', st_clubs: 'clubs', total: 'total',
+    years: 'yrs', wcat: 'Weight category', to: 'up to', over: '+', kg: 'kg',
+    rr: 'Round robin', bracket: 'Single elimination', final: 'Final', flow: 'Bouts',
+    part: n => n + ' athletes',
+    r1: 'Round 1', r2: 'Round 2', r3: 'Round 3', semi: 'Semi-final', bronze: 'Bronze bout', champ: 'Champion', bye: 'bye',
+    rr_note: 'Round robin: everyone fights everyone; the third athlete rests each round.',
+  }
+};
+const CLUB_EN = { 'Академия ММА Молодечно': 'MMA Academy Molodechno', 'ЗУБР': 'ZUBR', 'ЗСЕ Жлобин': 'ZSE Zhlobin', '6х12': '6x12', 'Спарта': 'Sparta', 'Ошмяны': 'Oshmyany', 'МФИТ': 'MFIT', 'СШ №182': 'Sports School No. 182' };
+const TR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+const translit = s => s.split('').map(ch => { const l = ch.toLowerCase(), t = TR[l]; if (t === undefined) return ch; return ch === l ? t : t.charAt(0).toUpperCase() + t.slice(1); }).join('');
+
+let LANG = localStorage.getItem('bfp-lang') === 'en' ? 'en' : 'ru';
+const t = k => T[LANG][k];
+const nm = s => LANG === 'en' ? translit(s) : s;
+const cl = s => LANG === 'en' ? (CLUB_EN[s] || translit(s)) : s;
+const wt = w => w[0] === 'to' ? `${t('to')} ${w[1]} ${t('kg')}`.trim() : (LANG === 'en' ? `${w[1]}+ ${t('kg')}` : `${t('over')} ${w[1]} ${t('kg')}`);
+
+// ---------- helpers ----------
+const MEDAL = ['g','s','b'];
+const esc = s => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const people = cat => cat.type === 'bracket' ? cat.sf.flat() : cat.p;
+const byName = (cat, n) => people(cat).find(x => x.n === n) || P(n);
+const rank = (cat, n) => { const i = cat.places.indexOf(n); return i < 0 ? 99 : i; };
+const tick = '<svg class="tick w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>';
+const twoLines = s => esc(nm(s)).replace(' ', '<br>');
+
+function row(p, state) {
+  if (state === 'bye') return `<div class="bout-row bye"><span class="nm text-sm">${t('bye')}</span></div>`;
+  return `<div class="bout-row ${state}"><div class="min-w-0"><div class="nm text-sm leading-tight truncate">${esc(nm(p.n))}</div>${p.c ? `<div class="club uppercase">${esc(cl(p.c))}</div>` : ''}</div>${state === 'win' ? tick : ''}</div>`;
+}
+function bout(cat, a, b, label) {
+  let wa = 'win', wb = 'lose';
+  if (b && rank(cat, b.n) < rank(cat, a.n)) { wa = 'lose'; wb = 'win'; }
+  return `<div>${label ? `<div class="text-[10px] uppercase tracking-[.18em] text-bpf-muted font-bold mb-1.5">${label}</div>` : ''}
+    <div class="bout">${row(a, b ? wa : 'win')}${b ? row(b, wb) : row(null, 'bye')}</div></div>`;
+}
+function podium(cat) {
+  const order = cat.places.length >= 3 ? [1, 0, 2] : [1, 0];
+  const h = { 0: 'pt-7 pb-5', 1: 'pt-5 pb-4', 2: 'pt-4 pb-3' };
+  return `<div class="grid ${order.length === 3 ? 'grid-cols-3' : 'grid-cols-2'} gap-2.5 sm:gap-3 items-end">` + order.map(i => {
+    const p = byName(cat, cat.places[i]);
+    return `<div class="step ${MEDAL[i]} ${h[i]} px-2.5 sm:px-3 text-center">
+      <div class="flex justify-center mb-2.5"><span class="coin ${MEDAL[i]} ${i === 0 ? 'w-10 h-10 text-lg' : ''}">${i + 1}</span></div>
+      <div class="font-heading ${i === 0 ? 'text-base sm:text-lg text-white' : 'text-sm sm:text-base text-white/90'} leading-tight">${twoLines(p.n)}</div>
+      <div class="club uppercase mt-1.5">${p.c ? esc(cl(p.c)) : '&nbsp;'}</div>
+    </div>`;
+  }).join('') + `</div>`;
+}
+function flow(cat) {
+  if (cat.type === 'final') return bout(cat, cat.p[0], cat.p[1], t('final'));
+  if (cat.type === 'rr') {
+    const [a, b, c] = cat.p;   // protocol order 1, 2, 3 (4 = bye)
+    return `<div class="grid sm:grid-cols-3 gap-3">${bout(cat, a, c, t('r1'))}${bout(cat, a, b, t('r2'))}${bout(cat, b, c, t('r3'))}</div>
+      <p class="text-[11px] text-bpf-muted mt-3">${t('rr_note')}</p>`;
+  }
+  const [s1, s2] = cat.sf;
+  const w = s => rank(cat, s[0].n) < rank(cat, s[1].n) ? s[0] : s[1];
+  const l = s => w(s) === s[0] ? s[1] : s[0];
+  return `<div class="bracket max-w-[760px]">
+      <div class="space-y-4">${bout(cat, s1[0], s1[1], t('semi'))}${bout(cat, s2[0], s2[1], t('semi'))}</div>
+      <div class="conn self-stretch"></div>
+      <div>${bout(cat, w(s1), w(s2), t('final'))}</div>
+      <div class="conn1 self-stretch"></div>
+      <div class="text-center rounded-xl border border-bpf-gold/50 bg-gradient-to-b from-bpf-gold/20 to-transparent py-4 px-2 shadow-[0_0_30px_-10px_rgba(212,175,55,.8)]">
+        <svg class="w-7 h-7 mx-auto text-bpf-gold mb-1.5" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3h14v2h3v3a5 5 0 0 1-4.5 4.97A6 6 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1a6 6 0 0 1-4.5-3.93A5 5 0 0 1 2 8V5h3V3Zm0 4H4v1a3 3 0 0 0 1.4 2.54A6 6 0 0 1 5 9V7Zm14 0v2c0 .52-.07 1.03-.2 1.54A3 3 0 0 0 20 8V7h-1Z"/></svg>
+        <div class="text-[10px] uppercase tracking-[.18em] text-bpf-gold font-bold">${t('champ')}</div>
+        <div class="font-heading text-white text-sm sm:text-base leading-tight mt-1">${twoLines(cat.places[0])}</div>
+      </div>
+    </div>
+    <div class="mt-4 sm:max-w-[48%]">${bout(cat, l(s1), l(s2), t('bronze'))}</div>`;
+}
+function card(cat, i) {
+  const label = `<div class="text-[10px] uppercase tracking-[.2em] text-bpf-gold font-bold mb-3">${t('flow')}</div>`;
+  return `<article class="card p-5 sm:p-6 fade-in ${cat.type === 'bracket' ? 'lg:col-span-2' : ''}" style="animation-delay:${i * 60}ms">
+    <div class="flex items-start justify-between gap-3 mb-5">
+      <div>
+        <div class="text-[10px] uppercase tracking-[.2em] text-bpf-muted font-bold">${t('wcat')}</div>
+        <h3 class="text-3xl sm:text-4xl text-white leading-none mt-1">${wt(cat.w)}</h3>
+      </div>
+      <div class="text-right shrink-0">
+        <span class="inline-block px-2.5 py-1 rounded-md border border-bpf-gold/40 text-bpf-gold text-[10px] font-bold uppercase tracking-wider">${t(cat.type)}</span>
+        <div class="text-[11px] text-bpf-muted mt-1.5">${t('part')(people(cat).length)}</div>
+      </div>
+    </div>
+    ${cat.type === 'bracket'
+      ? `<div class="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] gap-6 lg:gap-10 items-center">
+           <div>${podium(cat)}</div>
+           <div class="lg:border-l lg:border-white/10 lg:pl-10">${label}${flow(cat)}</div>
+         </div>`
+      : `${podium(cat)}<div class="gold-line my-5 opacity-40"></div>${label}${flow(cat)}`}
+  </article>`;
+}
+
+// ---------- computed ----------
+const all = DATA.flatMap(a => a.cats);
+const athletes = new Set(all.flatMap(c => people(c).map(p => p.n)));
+const clubs = {};
+all.forEach(cat => cat.places.forEach((n, i) => {
+  const c = byName(cat, n).c; if (!c) return;
+  clubs[c] = clubs[c] || [0, 0, 0]; clubs[c][i]++;
+}));
+const table = Object.entries(clubs).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || b[1][2] - a[1][2]);
+const maxTotal = Math.max(...table.map(([, m]) => m[0] + m[1] + m[2]));
+
+const tabs = document.getElementById('tabs'), cats = document.getElementById('cats');
+let current = 0;
+
+function renderStatic() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = t(el.dataset.t); });
+  document.getElementById('stats').innerHTML = [
+    [DATA.length, t('st_ages')], [all.length, t('st_cats')], [athletes.size, t('st_ath')], [Object.keys(clubs).length + '+', t('st_clubs')]
+  ].map(([v, l]) => `<div class="card px-4 py-3.5"><div class="font-heading text-3xl text-bpf-gold font-bold leading-none">${v}</div><div class="text-[10px] uppercase tracking-wider text-white/80 font-bold mt-1.5">${l}</div></div>`).join('');
+  document.getElementById('standings').innerHTML = table.map(([club, m], i) => {
+    const total = m[0] + m[1] + m[2], top = i === 0;
+    return `<div class="flex items-center gap-3 sm:gap-5 rounded-xl px-3 sm:px-5 py-3 ${top ? 'bg-gradient-to-r from-bpf-gold/20 via-bpf-gold/5 to-transparent border border-bpf-gold/40' : 'bg-black/30 border border-white/5'}">
+      <div class="font-heading text-xl sm:text-2xl w-7 text-center ${top ? 'text-bpf-gold' : 'text-white/40'}">${i + 1}</div>
+      <div class="flex-1 min-w-0">
+        <div class="font-heading text-base sm:text-lg text-white truncate">${esc(cl(club))}</div>
+        <div class="h-1 rounded-full bg-white/5 mt-1.5 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-bpf-gold to-yellow-200" style="width:${total / maxTotal * 100}%"></div></div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-4 shrink-0">
+        ${m.map((v, k) => `<div class="flex items-center gap-1 sm:gap-1.5 ${v ? '' : 'opacity-25'}"><span class="coin ${MEDAL[k]} !w-4 !h-4 sm:!w-6 sm:!h-6 !text-[0px]"></span><span class="font-heading text-base sm:text-lg text-white w-3 sm:w-4">${v}</span></div>`).join('')}
+        <div class="hidden sm:block w-px h-8 bg-white/10"></div>
+        <div class="text-right w-8 sm:w-10"><div class="font-heading text-xl text-white leading-none">${total}</div><div class="text-[9px] uppercase tracking-wider text-bpf-muted">${t('total')}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+  tabs.innerHTML = DATA.map(a => `<button class="tab px-4 py-2 rounded-lg border border-white/15 bg-white/5 text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider">${a.age} ${t('years')}</button>`).join('');
+  [...tabs.children].forEach((b, i) => b.addEventListener('click', () => show(i)));
+  const on = 'text-xs font-bold px-3 py-1.5 rounded transition-colors uppercase text-black bg-bpf-gold';
+  const off = 'text-xs font-bold px-3 py-1.5 rounded transition-colors uppercase text-bpf-muted hover:text-white bg-transparent';
+  document.getElementById('btn-lang-ru').className = LANG === 'ru' ? on : off;
+  document.getElementById('btn-lang-en').className = LANG === 'en' ? on : off;
+  show(current);
+}
+function show(idx) {
+  current = idx;
+  [...tabs.children].forEach((b, i) => b.classList.toggle('on', i === idx));
+  cats.innerHTML = DATA[idx].cats.map(card).join('');
+}
+function setLang(l) { LANG = l; localStorage.setItem('bfp-lang', l); renderStatic(); }
+document.getElementById('btn-lang-ru').addEventListener('click', () => setLang('ru'));
+document.getElementById('btn-lang-en').addEventListener('click', () => setLang('en'));
+renderStatic();
+</script>
+</body>
+</html>
