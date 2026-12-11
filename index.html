@@ -266,9 +266,17 @@
                     <div class="flex items-start justify-between gap-4 mb-5 border-b border-white/10 pb-4">
                         <div class="min-w-0">
                             <h3 class="font-heading text-white text-xl sm:text-2xl mb-2" data-i18n="gallery_title">Галерея</h3>
-                            <div class="inline-flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-                                <span class="text-bpf-gold font-bold uppercase tracking-wider" data-i18n="album_patras2026">11 чемпионат мира. Греция. г. Патра, 13-15/11/2026</span>
+                            <div class="flex flex-wrap gap-2 mb-3" role="tablist">
+                                <button type="button" role="tab" class="gallery-tab px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider border transition-colors" data-album="patras" data-i18n="tab_patras2026">Чемпионат мира · Патра</button>
+                                <button type="button" role="tab" class="gallery-tab px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider border transition-colors" data-album="minsk" data-i18n="tab_minsk2026">Чемпионат РБ · Минск</button>
+                            </div>
+                            <div class="gallery-caption inline-flex flex-wrap items-center gap-2 text-xs sm:text-sm" data-album="patras">
+                                <span class="album-title text-bpf-gold font-bold uppercase tracking-wider" data-i18n="album_patras2026">11 чемпионат мира. Греция. г. Патра, 13-15/11/2026</span>
                                 <span class="text-bpf-muted whitespace-nowrap">· 17 <span data-i18n="photos_label">фото</span></span>
+                            </div>
+                            <div class="gallery-caption hidden inline-flex flex-wrap items-center gap-2 text-xs sm:text-sm" data-album="minsk">
+                                <span class="album-title text-bpf-gold font-bold uppercase tracking-wider" data-i18n="album_minsk2026">Чемпионат и первенство Республики Беларусь по армейскому рукопашному бою. г. Минск, 3-4/10/2026</span>
+                                <span class="text-bpf-muted whitespace-nowrap">· 15 <span data-i18n="photos_label">фото</span></span>
                             </div>
                         </div>
                         <div class="flex gap-2 shrink-0">
@@ -280,7 +288,7 @@
                             </button>
                         </div>
                     </div>
-                    <div id="gallery-container" class="snap-slider flex gap-4 overflow-x-auto pb-4 scroll-smooth h-[280px] sm:h-[380px]">
+                    <div class="gallery-album snap-slider flex gap-4 overflow-x-auto pb-4 scroll-smooth h-[280px] sm:h-[380px]" data-album="patras">
                         <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="0">
                             <img src="img/gallery/patras-2026/01.jpg" width="600" height="800" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="11 чемпионат мира по панкратиону, Патра — фото 1">
                         </button>
@@ -333,6 +341,53 @@
                             <img src="img/gallery/patras-2026/17.jpg" width="600" height="800" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="11 чемпионат мира по панкратиону, Патра — фото 17">
                         </button>
                     </div>
+                    <div class="gallery-album hidden snap-slider flex gap-4 overflow-x-auto pb-4 scroll-smooth h-[280px] sm:h-[380px]" data-album="minsk">
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="0">
+                            <img src="img/gallery/minsk-2026/01.jpg" width="675" height="1200" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 1">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="1">
+                            <img src="img/gallery/minsk-2026/02.jpg" width="675" height="1200" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 2">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="2">
+                            <img src="img/gallery/minsk-2026/03.jpg" width="1200" height="675" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 3">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="3">
+                            <img src="img/gallery/minsk-2026/04.jpg" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 4">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="4">
+                            <img src="img/gallery/minsk-2026/05.jpg" width="675" height="1200" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 5">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="5">
+                            <img src="img/gallery/minsk-2026/06.jpg" width="1200" height="675" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 6">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="6">
+                            <img src="img/gallery/minsk-2026/07.jpg" width="1200" height="899" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 7">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="7">
+                            <img src="img/gallery/minsk-2026/08.jpg" width="1200" height="899" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 8">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="8">
+                            <img src="img/gallery/minsk-2026/09.jpg" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 9">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="9">
+                            <img src="img/gallery/minsk-2026/10.jpg" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 10">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="10">
+                            <img src="img/gallery/minsk-2026/11.jpg" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 11">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="11">
+                            <img src="img/gallery/minsk-2026/12.jpg" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 12">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="12">
+                            <img src="img/gallery/minsk-2026/13.jpg" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 13">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="13">
+                            <img src="img/gallery/minsk-2026/14.jpg" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 14">
+                        </button>
+                        <button type="button" class="gallery-photo snap-item relative h-full shrink-0 rounded-xl overflow-hidden group border border-white/10 hover:border-bpf-gold transition-colors bg-black" data-index="14">
+                            <img src="img/gallery/minsk-2026/15.jpg" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none transition-transform duration-700 group-hover:scale-105" alt="Чемпионат Республики Беларусь по армейскому рукопашному бою, Минск — фото 15">
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -345,58 +400,58 @@
                         </div>
                     </div>
                     
-                    <div class="flex flex-wrap justify-center gap-6 sm:gap-8 lg:gap-6">
-                        <div class="group/person text-center w-[calc(50%-12px)] sm:w-[160px] lg:w-[136px] xl:w-[160px]">
-                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[160px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 sm:gap-x-8 gap-y-10 max-w-[920px] mx-auto">
+                        <div class="group/person text-center">
+                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[180px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
                                 <img src="img/board/denisenko.jpg" alt="Денисенко Вадим Иванович" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/person:scale-105">
                             </div>
                             <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead1_name">Денисенко<br>Вадим Иванович</h4>
                             <p class="text-[10px] sm:text-xs text-bpf-muted uppercase tracking-wider font-bold leading-snug" data-i18n="lead1_role">Председатель</p>
                         </div>
-                        <div class="group/person text-center w-[calc(50%-12px)] sm:w-[160px] lg:w-[136px] xl:w-[160px]">
-                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[160px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
+                        <div class="group/person text-center">
+                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[180px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
                                 <img src="img/board/talai.jpg" alt="Талай Алексей Константинович" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/person:scale-105">
                             </div>
                             <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead8_name">Талай<br>Алексей Константинович</h4>
                             <p class="text-[10px] sm:text-xs text-bpf-muted uppercase tracking-wider font-bold leading-snug" data-i18n="lead8_role">Председатель попечительского совета</p>
                         </div>
-                        <div class="group/person text-center w-[calc(50%-12px)] sm:w-[160px] lg:w-[136px] xl:w-[160px]">
-                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[160px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
+                        <div class="group/person text-center">
+                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[180px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
                                 <img src="img/board/beluga.jpg" alt="Белуга Валерий Федорович" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/person:scale-105">
                             </div>
                             <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead2_name">Белуга<br>Валерий Федорович</h4>
                             <p class="text-[10px] sm:text-xs text-bpf-muted uppercase tracking-wider font-bold leading-snug" data-i18n="lead2_role">Заместитель председателя, член республиканского президиума</p>
                         </div>
-                        <div class="group/person text-center w-[calc(50%-12px)] sm:w-[160px] lg:w-[136px] xl:w-[160px]">
-                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[160px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
+                        <div class="group/person text-center">
+                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[180px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
                                 <img src="img/board/sobol.jpg" alt="Соболь Дмитрий Владимирович" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/person:scale-105">
                             </div>
                             <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead3_name">Соболь<br>Дмитрий Владимирович</h4>
                             <p class="text-[10px] sm:text-xs text-bpf-muted uppercase tracking-wider font-bold leading-snug" data-i18n="lead3_role">Член республиканского президиума</p>
                         </div>
-                        <div class="group/person text-center w-[calc(50%-12px)] sm:w-[160px] lg:w-[136px] xl:w-[160px]">
-                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[160px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
+                        <div class="group/person text-center">
+                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[180px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
                                 <img src="img/board/elfimov.jpg" alt="Елфимов Алексей Борисович" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/person:scale-105">
                             </div>
                             <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead4_name">Елфимов<br>Алексей Борисович</h4>
                             <p class="text-[10px] sm:text-xs text-bpf-muted uppercase tracking-wider font-bold leading-snug" data-i18n="lead4_role">Член республиканского президиума</p>
                         </div>
-                        <div class="group/person text-center w-[calc(50%-12px)] sm:w-[160px] lg:w-[136px] xl:w-[160px]">
-                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[160px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
+                        <div class="group/person text-center">
+                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[180px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
                                 <img src="img/board/gabrov.jpg" alt="Габров Владимир Васильевич" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/person:scale-105">
                             </div>
                             <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead5_name">Габров<br>Владимир Васильевич</h4>
                             <p class="text-[10px] sm:text-xs text-bpf-muted uppercase tracking-wider font-bold leading-snug" data-i18n="lead5_role">Член республиканского президиума</p>
                         </div>
-                        <div class="group/person text-center w-[calc(50%-12px)] sm:w-[160px] lg:w-[136px] xl:w-[160px]">
-                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[160px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
+                        <div class="group/person text-center">
+                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[180px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
                                 <img src="img/board/maksimenko.jpg" alt="Максименко Александр Николаевич" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/person:scale-105">
                             </div>
                             <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead6_name">Максименко<br>Александр Николаевич</h4>
                             <p class="text-[10px] sm:text-xs text-bpf-muted uppercase tracking-wider font-bold leading-snug" data-i18n="lead6_role">Член республиканского президиума</p>
                         </div>
-                        <div class="group/person text-center w-[calc(50%-12px)] sm:w-[160px] lg:w-[136px] xl:w-[160px]">
-                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[160px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
+                        <div class="group/person text-center">
+                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[180px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
                                 <img src="img/board/andreev.jpg" alt="Андреев Сергей Анатольевич" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/person:scale-105">
                             </div>
                             <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead7_name">Андреев<br>Сергей Анатольевич</h4>
@@ -616,7 +671,7 @@
                 "date_t1": "13–15 Ноя 2026", "name_t1": "11 чемпионат мира", "loc_t1": "Греция, г. Патра",
                 "tbd_title": "Календарь 2027 уточняется", "tbd_text": "Даты ближайших турниров появятся здесь и в нашем Telegram-канале.", "tbd_link": "Следить в Telegram →",
                 "lb_hint": "Нажмите на документ, чтобы увеличить", "docs_subtitle": "Официальный статус", "docs_title": "Аккредитации и членство", "doc1_title": "Министерство спорта и туризма РБ", "doc1_desc": "Сертификат о государственной аккредитации · панкратион · до 26.12.2028", "doc2_title": "ДОСААФ Республики Беларусь", "doc2_desc": "Сертификат о государственной аккредитации · армейский рукопашный бой · до 12.12.2028", "doc3_title": "World Pangration Athlima Federation", "doc3_desc": "Подтверждение полноправного членства в W.P.A.F. · 24.11.2025", "doc4_title": "Международная федерация армейского рукопашного боя", "doc4_desc": "Свидетельство о членстве № 002 · официальный представитель в РБ · 09.07.2025",
-                "gallery_title": "Галерея", "album_patras2026": "11 чемпионат мира. Греция. г. Патра, 13-15/11/2026", "photos_label": "фото",
+                "gallery_title": "Галерея", "album_patras2026": "11 чемпионат мира. Греция. г. Патра, 13-15/11/2026", "album_minsk2026": "Чемпионат и первенство Республики Беларусь по армейскому рукопашному бою. г. Минск, 3-4/10/2026", "tab_patras2026": "Чемпионат мира · Патра", "tab_minsk2026": "Чемпионат РБ · Минск", "photos_label": "фото",
                 "board_title": "Президиум Федерации", "board_subtitle": "Руководство",
                 "lead1_name": "Денисенко<br>Вадим Иванович", "lead1_role": "Председатель",
                 "lead2_name": "Белуга<br>Валерий Федорович", "lead2_role": "Заместитель председателя, член республиканского президиума",
@@ -648,7 +703,7 @@
                 "date_t1": "13–15 Nov 2026", "name_t1": "11th World Championship", "loc_t1": "Patras, Greece",
                 "tbd_title": "2027 calendar to be announced", "tbd_text": "Upcoming tournament dates will be posted here and on our Telegram channel.", "tbd_link": "Follow on Telegram →",
                 "lb_hint": "Tap the document to zoom in", "docs_subtitle": "Official status", "docs_title": "Accreditations & Membership", "doc1_title": "Ministry of Sport and Tourism of Belarus", "doc1_desc": "State accreditation certificate · pankration · valid until 26.12.2028", "doc2_title": "DOSAAF of the Republic of Belarus", "doc2_desc": "State accreditation certificate · army hand-to-hand combat · valid until 12.12.2028", "doc3_title": "World Pangration Athlima Federation", "doc3_desc": "Confirmation of full membership in W.P.A.F. · 24.11.2025", "doc4_title": "Army Hand-to-Hand Combat International Federation", "doc4_desc": "Membership certificate No. 002 · official representative in Belarus · 09.07.2025",
-                "gallery_title": "Gallery", "album_patras2026": "11th World Championship. Greece, Patras, 13-15/11/2026", "photos_label": "photos",
+                "gallery_title": "Gallery", "album_patras2026": "11th World Championship. Greece, Patras, 13-15/11/2026", "album_minsk2026": "Championship of the Republic of Belarus in Army Hand-to-Hand Combat. Minsk, 3-4/10/2026", "tab_patras2026": "World Championship · Patras", "tab_minsk2026": "Belarus Championship · Minsk", "photos_label": "photos",
                 "board_title": "Federation Presidium", "board_subtitle": "Leadership",
                 "lead1_name": "Denisenko<br>Vadim Ivanovich", "lead1_role": "Chairman",
                 "lead2_name": "Beluga<br>Valery Fedorovich", "lead2_role": "Deputy Chairman, Member of the Republican Presidium",
@@ -767,7 +822,24 @@
 
             // Setup Sliders
             setupSliderControls('tourney-container', 't-slider-prev', 't-slider-next');
-            setupSliderControls('gallery-container', 'g-slider-prev', 'g-slider-next');
+            // Gallery albums (tabs)
+            const gAlbums = [...document.querySelectorAll('.gallery-album')];
+            const gTabs = [...document.querySelectorAll('.gallery-tab')];
+            const gActive = () => gAlbums.find(a => !a.classList.contains('hidden'));
+            const gSelect = (name) => {
+                gTabs.forEach(t => {
+                    const on = t.dataset.album === name;
+                    t.setAttribute('aria-selected', on);
+                    t.classList.toggle('bg-bpf-gold', on); t.classList.toggle('text-black', on); t.classList.toggle('border-bpf-gold', on);
+                    t.classList.toggle('bg-white/5', !on); t.classList.toggle('text-bpf-muted', !on); t.classList.toggle('border-white/10', !on); t.classList.toggle('hover:text-white', !on);
+                });
+                document.querySelectorAll('.gallery-album, .gallery-caption').forEach(el => el.classList.toggle('hidden', el.dataset.album !== name));
+                const a = gActive(); if (a) a.scrollLeft = 0;
+            };
+            gTabs.forEach(t => t.addEventListener('click', () => gSelect(t.dataset.album)));
+            gSelect(gTabs[0].dataset.album);
+            document.querySelectorAll('.g-slider-next').forEach(b => b.addEventListener('click', () => { const a = gActive(); a.scrollBy({ left: a.clientWidth * 0.8, behavior: 'smooth' }); }));
+            document.querySelectorAll('.g-slider-prev').forEach(b => b.addEventListener('click', () => { const a = gActive(); a.scrollBy({ left: -a.clientWidth * 0.8, behavior: 'smooth' }); }));
 
             // Lightbox (gallery + documents)
             const lb = document.getElementById('gallery-lightbox');
@@ -830,10 +902,12 @@
                 }
             });
             window.addEventListener('resize', () => { if (!lb.classList.contains('pointer-events-none')) lbLayout(); });
-            const gList = [...document.querySelectorAll('#gallery-container .gallery-photo img')].map(img => ({ src: img.src, alt: img.alt }));
-            const gCap = () => document.querySelector('[data-i18n="album_patras2026"]').textContent;
-            document.querySelectorAll('#gallery-container .gallery-photo').forEach(btn => {
-                btn.addEventListener('click', () => lbOpen(gList, gCap, +btn.dataset.index, false));
+            gAlbums.forEach(album => {
+                const list = [...album.querySelectorAll('.gallery-photo img')].map(img => ({ src: img.src, alt: img.alt }));
+                const cap = () => document.querySelector(`.gallery-caption[data-album="${album.dataset.album}"] .album-title`).textContent;
+                album.querySelectorAll('.gallery-photo').forEach(btn => {
+                    btn.addEventListener('click', () => lbOpen(list, cap, +btn.dataset.index, false));
+                });
             });
             const docBtns = [...document.querySelectorAll('#docs-container .doc-item')];
             const dList = docBtns.map(btn => ({ src: btn.dataset.full, alt: btn.querySelector('img').alt }));
