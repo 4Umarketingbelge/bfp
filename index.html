@@ -98,6 +98,16 @@
         }
 
         .bento-card:hover::before, .bento-card:hover::after { opacity: 1; }
+        .rule-tile { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.07); border-radius: 0.9rem; padding: 0.85rem 1rem; }
+        .rule-tile p { font-size: 0.8rem; line-height: 1.45; color: rgba(240,240,240,0.82); }
+        .rule-l { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: #d4af37; margin-bottom: 0.3rem; }
+        .rules-more { border: 1px solid rgba(212,175,55,0.25); border-radius: 0.9rem; background: rgba(0,0,0,0.25); }
+        .rules-more summary { cursor: pointer; list-style: none; padding: 0.75rem 1rem; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; color: #d4af37; display: flex; justify-content: space-between; align-items: center; }
+        .rules-more summary::-webkit-details-marker { display: none; }
+        .rules-more summary::after { content: '+'; font-size: 1.2rem; line-height: 1; transition: transform .2s; }
+        .rules-more[open] summary::after { transform: rotate(45deg); }
+        .rules-more ul { padding: 0 1rem 1rem; display: grid; gap: 0.55rem; font-size: 0.8rem; line-height: 1.5; color: rgba(240,240,240,0.8); }
+        .rules-more b { color: #fff; }
         .bento-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; }
 
         /* Staggered entrance animation */
@@ -157,47 +167,87 @@
             <span class="w-px self-stretch bg-gradient-to-b from-transparent via-bpf-gold/50 to-transparent shrink-0"></span>
             <span class="font-heading uppercase font-medium tracking-[0.06em] sm:tracking-[0.08em] leading-[1.25] text-[10px] sm:text-[12px] xl:text-[14px] min-w-0" data-i18n="nav_title"><span class='block text-white'>МСОО «Белорусская федерация армейского рукопашного боя</span><span class='block text-bpf-gold'>и современного панкратиона»</span></span>
         </a>
-        <div class="flex gap-2 bg-white/5 p-1 rounded-lg border border-white/10 z-10">
+        <div class="flex items-center gap-2 sm:gap-3 z-10 shrink-0">
+        <button class="btn-join hidden sm:block bg-bpf-gold hover:bg-bpf-goldHover text-black font-heading font-bold uppercase tracking-wider text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg transition-colors shadow-[0_0_20px_rgba(212,175,55,0.25)]" data-i18n="btn_join">Вступить</button>
+        <div class="flex gap-2 bg-white/5 p-1 rounded-lg border border-white/10">
             <button id="btn-lang-ru" class="text-xs font-bold text-black bg-bpf-gold px-3 py-1.5 rounded transition-colors duration-200 uppercase">RU</button>
             <button id="btn-lang-en" class="text-xs font-bold text-bpf-muted hover:text-white px-3 py-1.5 rounded transition-colors duration-200 uppercase bg-transparent">EN</button>
+        </div>
         </div>
     </nav>
 
     <main class="px-4 sm:px-6 max-w-[1400px] mx-auto pb-16">
         <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 sm:gap-6">
             
-            <div class="bento-card stagger-enter col-span-1 md:col-span-6 lg:col-span-8 row-span-2 group min-h-[400px] sm:min-h-[440px] lg:min-h-[400px] xl:min-h-[420px]">
-                <div class="absolute inset-0 bg-[url('img/gallery/minsk-2026/08.jpg')] bg-cover bg-center opacity-30 grayscale group-hover:grayscale-0 group-hover:opacity-40 transition-all duration-700"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-black/60 to-transparent"></div>
-                
-                <div class="bento-content p-6 sm:p-10 justify-end">
-                    <div class="inline-flex items-center gap-2 mb-4 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 w-max">
+            <!-- Sport card 1: Army hand-to-hand combat -->
+            <div class="bento-card stagger-enter col-span-1 md:col-span-6 lg:col-span-6 group">
+                <div class="absolute inset-x-0 top-0 h-[340px] bg-[url('img/gallery/minsk-2026/08.jpg')] bg-cover bg-center opacity-30 grayscale group-hover:grayscale-0 group-hover:opacity-40 transition-all duration-700 rounded-t-[1.25rem]"></div>
+                <div class="absolute inset-x-0 top-0 h-[340px] bg-gradient-to-b from-black/20 via-black/60 to-[#141414] rounded-t-[1.25rem]"></div>
+                <div class="bento-content p-6 sm:p-8 lg:p-10">
+                    <div class="inline-flex items-center gap-2 mb-5 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 w-max">
                         <span class="w-2 h-2 rounded-full bg-bpf-gold animate-pulse shadow-[0_0_8px_#d4af37]"></span>
                         <span class="text-xs font-bold tracking-widest uppercase text-white" data-i18n="badge_official">Официальная организация</span>
                     </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold text-white leading-[1.05] mb-4" data-i18n="hero_title">
-                        Армейский <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-bpf-gold to-yellow-200">рукопашный бой</span><span class="block mt-3 text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white/85">и современный панкратион</span>
+                    <h1 class="text-4xl sm:text-5xl xl:text-6xl font-heading font-bold text-white leading-[1.05] mb-4" data-i18n="hero_title">
+                        Армейский <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-bpf-gold to-yellow-200">рукопашный бой</span>
                     </h1>
-                    <p class="text-sm sm:text-base lg:text-lg text-bpf-muted max-w-2xl mb-2" data-i18n="hero_desc">
-                        Из армии — в большой спорт. Удары руками и ногами, броски, болевые и удушающие приёмы в одном поединке. Спорт, который воспитывает характер, дисциплину, смелость и уважение к сопернику.
-                    </p>
+                    <p class="text-sm sm:text-base text-bpf-muted mb-6" data-i18n="hero_desc">Из армии — в большой спорт. Удары руками и ногами, броски и болевые приёмы в одном поединке. Спорт, который воспитывает характер, дисциплину, смелость и уважение к сопернику.</p>
+                    <div class="text-[11px] font-bold tracking-[0.2em] uppercase text-bpf-gold mb-3" data-i18n="rules_head">Правила соревнований</div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div class="rule-tile"><div class="rule-l" data-i18n="rl_time">Время</div><p data-i18n="arb_r1">Юноши — 2 мин, юниоры и мужчины — 3 мин чистого времени. Финалы — 3 и 4 мин.</p></div>
+                        <div class="rule-tile"><div class="rule-l" data-i18n="rl_gear">Экипировка</div><p data-i18n="arb_r2">Белое кимоно, красный или синий пояс, шлем-маска с решёткой, перчатки-краги, жилет, бандаж, щитки.</p></div>
+                        <div class="rule-tile"><div class="rule-l" data-i18n="rl_score">Оценки</div><p data-i18n="arb_r3">Удар рукой: в голову — 2, в корпус — 1. Удар ногой: в голову — 3, в корпус — 2, по ногам — 1. Бросок — 1–3. Нокдаун — +3.</p></div>
+                        <div class="rule-tile"><div class="rule-l" data-i18n="rl_win">Победа</div><p data-i18n="arb_r4">По очкам или явным преимуществом: нокаут, два нокдауна, болевой приём, отказ соперника.</p></div>
+                    </div>
+                    <details class="rules-more mt-3">
+                        <summary data-i18n="rules_all">Все правила</summary>
+                        <ul data-i18n="arb_more">
+                            <li><b>Площадка:</b> 12×12 м, рабочая зона 8×8 м (для юношей 10×10 и 6×6 м), татами толщиной от 4 см.</li>
+                            <li><b>Борьба:</b> на бросок в захвате или борьбу в партере — до 10 секунд. Болевой приём — только в партере, до 20 секунд.</li>
+                            <li><b>Запрещено:</b> удары в пах, шею, затылок, спину и позвоночник, тычки в глаза; удушающие приёмы; захват за шлем и за шею двумя руками; бросок на голову; болевые в стойке, на шею, позвоночник и кисть; топающие удары по лежащему; атака после команды «Стоп».</li>
+                            <li><b>Юноши:</b> удары ногой по сопернику в партере запрещены.</li>
+                            <li><b>Наказания:</b> замечание — 1 балл сопернику, предупреждение — 2 балла; 5 замечаний или 3 предупреждения — дисквалификация.</li>
+                        </ul>
+                    </details>
+                    <p class="mt-auto pt-5 text-[11px] text-bpf-muted leading-snug" data-i18n="arb_src">Источник: Правила военно-прикладного вида спорта «армейский рукопашный бой», утв. приказом Минспорта России от 17.10.2025 № 847.</p>
                 </div>
             </div>
 
-            <div class="bento-card stagger-enter col-span-1 md:col-span-6 lg:col-span-4 row-span-2 bg-gradient-to-br from-white/5 to-transparent">
-                <div class="bento-content p-6 sm:p-8 flex flex-col justify-center items-center h-full gap-5">
-                    <div class="w-full text-center mb-2">
-                        <h3 class="font-heading text-white text-2xl mb-2" data-i18n="action_title">Готов к испытаниям?</h3>
-                        <p class="text-bpf-muted text-sm" data-i18n="action_subtitle">Присоединяйся к сильнейшим или изучи правила армейского рукопашного боя и панкратиона.</p>
+            <!-- Sport card 2: Modern pankration -->
+            <div class="bento-card stagger-enter col-span-1 md:col-span-6 lg:col-span-6 group">
+                <div class="absolute inset-x-0 top-0 h-[340px] bg-[url('img/gallery/patras-2026/04.jpg')] bg-cover bg-top opacity-30 grayscale group-hover:grayscale-0 group-hover:opacity-40 transition-all duration-700 rounded-t-[1.25rem]"></div>
+                <div class="absolute inset-x-0 top-0 h-[340px] bg-gradient-to-b from-black/20 via-black/60 to-[#141414] rounded-t-[1.25rem]"></div>
+                <div class="bento-content p-6 sm:p-8 lg:p-10">
+                    <div class="inline-flex items-center gap-2 mb-5 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 w-max">
+                        <span class="w-2 h-2 rounded-full bg-bpf-gold shadow-[0_0_8px_#d4af37]"></span>
+                        <span class="text-xs font-bold tracking-widest uppercase text-white" data-i18n="pk_badge">Международные правила UWW</span>
                     </div>
-                    <button id="btn-join" class="w-full bg-bpf-gold hover:bg-bpf-goldHover text-black font-bold uppercase tracking-widest px-6 py-5 rounded-xl transition-all duration-300 font-heading text-lg shadow-[0_0_20px_rgba(212,175,55,0.2)] transform hover:-translate-y-1" data-i18n="btn_join">
-                        Вступить сейчас
-                    </button>
-                    <button id="btn-rules" class="w-full bg-transparent hover:bg-white/5 border border-bpf-gold/50 text-bpf-gold font-bold uppercase tracking-widest px-6 py-4 rounded-xl transition-all duration-300 font-heading text-base" data-i18n="btn_rules">
-                        Правила спорта
-                    </button>
+                    <h2 class="text-4xl sm:text-5xl xl:text-6xl font-heading font-bold text-white leading-[1.05] mb-4" data-i18n="pk_title">
+                        Современный <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-bpf-gold to-yellow-200">панкратион</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-bpf-muted mb-6" data-i18n="pk_desc">Единоборство с древней историей и современными правилами. Удары руками и ногами, броски, борьба в стойке и партере, болевые и удушающие приёмы — без ударов в голову.</p>
+                    <div class="text-[11px] font-bold tracking-[0.2em] uppercase text-bpf-gold mb-3" data-i18n="rules_head">Правила соревнований</div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div class="rule-tile"><div class="rule-l" data-i18n="rl_time">Время</div><p data-i18n="pk_r1">До 17 лет — 3 раунда по 2 мин. До 15 лет — 2 раунда по 2 мин (+1 раунд при ничьей). Перерыв — 1 мин.</p></div>
+                        <div class="rule-tile"><div class="rule-l" data-i18n="rl_gear">Экипировка</div><p data-i18n="pk_r2">Рашгард и шорты цвета угла (красный или синий), перчатки для панкратиона, щитки с защитой стопы, капа, бандаж.</p></div>
+                        <div class="rule-tile"><div class="rule-l" data-i18n="rl_allowed">Разрешено</div><p data-i18n="pk_r3">Удары руками, ногами и коленями по корпусу и ногам, броски, борьба в клинче и партере, болевые и удушающие приёмы.</p></div>
+                        <div class="rule-tile"><div class="rule-l" data-i18n="rl_win">Победа</div><p data-i18n="pk_r4">Сдача соперника, нокаут или остановка рефери, дисквалификация, решение судей по системе «10 очков за раунд».</p></div>
+                    </div>
+                    <details class="rules-more mt-3">
+                        <summary data-i18n="rules_all">Все правила</summary>
+                        <ul data-i18n="pk_more">
+                            <li><b>Площадка:</b> борцовский ковёр — круг 9 м: зона схватки 7 м, оранжевая зона пассивности 1 м, вокруг зона безопасности 1,5 м.</li>
+                            <li><b>Запрещено:</b> любые удары в голову, удары локтями и головой; удары ногами и коленями по лежащему; топчущие удары; атаки в горло и пах; броски с падением соперника на голову или шею; болевые на позвоночник и кисть, «слайсеры», омоплата.</li>
+                            <li><b>Болевые на ноги:</b> до 15 лет запрещены; до 17 лет разрешён только прямой рычаг голеностопа.</li>
+                            <li><b>Пассивность:</b> после 20 секунд без действий рефери командует «Действуй!», затем поднимает спортсменов в стойку в центр ковра.</li>
+                            <li><b>Возраст:</b> по правилам UWW панкратион проводится для спортсменов до 17 лет включительно; старше — по правилам любительского ММА.</li>
+                        </ul>
+                    </details>
+                    <p class="mt-auto pt-5 text-[11px] text-bpf-muted leading-snug" data-i18n="pk_src">Источник: <a href="https://cdn.uww.org/2025-08/uww_pankration_rules_-_2025.08.pdf" target="_blank" rel="noopener" class="underline hover:text-bpf-gold">International Pankration Rules &amp; Regulations, UWW, ред. август 2025</a>.</p>
                 </div>
             </div>
+
+            <button class="btn-join sm:hidden col-span-1 w-full bg-bpf-gold hover:bg-bpf-goldHover text-black font-heading font-bold uppercase tracking-widest text-lg px-6 py-4 rounded-xl shadow-[0_0_20px_rgba(212,175,55,0.25)]" data-i18n="btn_join_full">Вступить в федерацию</button>
 
             <div class="bento-card stagger-enter col-span-1 md:col-span-6 lg:col-span-12">
                 <div class="bento-content px-6 py-5 flex flex-col sm:flex-row items-center gap-5 sm:gap-10 text-center sm:text-left h-full">
@@ -496,7 +546,13 @@
                             <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead7_name">Андреев<br>Сергей Анатольевич</h4>
                             <p class="text-[10px] sm:text-xs text-bpf-muted uppercase tracking-wider font-bold leading-snug" data-i18n="lead7_role">Председатель ревизионной комиссии</p>
                         </div>
-                    </div>
+                        <div class="group/person text-center w-[calc(50%-0.5rem)] sm:w-[calc(50%-1rem)] md:w-[calc(25%-1.5rem)]">
+                            <div class="overflow-hidden rounded-xl bg-black aspect-[3/4] mb-4 border border-white/10 relative mx-auto w-full max-w-[180px] shadow-lg transition-colors duration-500 group-hover/person:border-bpf-gold">
+                                <img src="img/board/talai.jpg" alt="Талай Алексей Константинович" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/person:scale-105">
+                            </div>
+                            <h4 class="font-heading text-sm sm:text-base text-white mb-1 leading-tight group-hover/person:text-bpf-gold transition-colors" data-i18n="lead8_name">Талай<br>Алексей Константинович</h4>
+                            <p class="text-[10px] sm:text-xs text-bpf-muted uppercase tracking-wider font-bold leading-snug" data-i18n="lead8_role">Председатель попечительского совета</p>
+                        </div>                    </div>
                 </div>
             </div>
 
@@ -653,30 +709,6 @@
         </div>
     </div>
 
-    <!-- Modal: Rules -->
-    <div id="modal-rules" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 modal-bg-close"></div>
-        <div class="bg-bpf-card/95 border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.8)] rounded-2xl p-6 md:p-8 w-full max-w-3xl relative transform scale-95 transition-transform duration-300 modal-inner">
-            <button class="absolute top-4 right-4 text-bpf-muted hover:text-white transition-colors btn-close-modal z-10">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-            </button>
-            <h2 class="font-heading text-2xl sm:text-3xl text-bpf-gold mb-4 border-b border-white/10 pb-4" data-i18n="modal_rules_title">Правила соревнований</h2>
-            <div class="modal-body-scroll text-bpf-text text-sm sm:text-base leading-relaxed space-y-5 font-body" data-i18n="modal_rules_text">
-                <h3 class="font-heading text-xl text-bpf-gold">Армейский рукопашный бой</h3>
-                <p><strong>1. Суть вида спорта:</strong><br>Поединок в полный контакт, в котором сочетаются удары руками и ногами, броски, борьба в стойке и партере, болевые и удушающие приёмы. Соревнования проводятся по правилам Международной федерации армейского рукопашного боя.</p>
-                <p><strong>2. Экипировка:</strong><br>- Куртка и брюки, пояс красного или синего цвета.<br>- Шлем с металлической защитной решёткой.<br>- Перчатки (краги), защита голени и стопы, паховый бандаж, капа.</p>
-                <p><strong>3. Победа:</strong><br>По решению судей по сумме оценок за технические действия; досрочно — нокаутом, болевым или удушающим приёмом, явным преимуществом или отказом соперника.</p>
-                <p><strong>4. Запрещено:</strong><br>Удары в пах, затылок и позвоночник, тычки в глаза, укусы, захват за решётку шлема.</p>
-                <h3 class="font-heading text-xl text-bpf-gold pt-4 border-t border-white/10">Современный панкратион</h3>
-                <p><strong>1. Дисциплины (Разделы):</strong><br>Соревнования по панкратиону (UWW) проводятся в двух дисциплинах:<br>- <em>Традиционный</em> — без ударов руками в голову. Разрешены удары ногами в голову и по корпусу.<br>- <em>Элитный</em> — полноконтактная версия, разрешающая удары руками и ногами в голову.</p>
-                <p><strong>2. Экипировка:</strong><br>- Шингарты (от 4 унций), позволяющие выполнять захваты.<br>- Рашгард (красного/синего цвета) и борцовские шорты.<br>- Защитная капа и паховый бандаж обязательны. Защита голени/шлем в зависимости от возраста.</p>
-                <p><strong>3. Начисление баллов:</strong><br>- <strong>1 балл:</strong> Удар рукой в корпус. Перевод в партер без отрыва от ковра.<br>- <strong>2 балла:</strong> Удар ногой в корпус. Бросок с отрывом.<br>- <strong>3 балла:</strong> Удар ногой в голову. Высокоамплитудный бросок.</p>
-                <p><strong>4. Досрочная победа:</strong><br>Поединок может быть остановлен при нокауте (TKO), сдаче (болевой/удушающий) или явном техническом превосходстве (более 10 баллов разницы).</p>
-                <p><strong>5. Фолы:</strong><br>Запрещены удары в пах, затылок, позвоночник, колени. Запрещены тычки в глаза, кусание и удары коленями в голову в партере.</p>
-            </div>
-        </div>
-    </div>
-
     <!-- Modal: Privacy Policy -->
     <div id="modal-privacy" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
         <div class="absolute inset-0 modal-bg-close"></div>
@@ -706,11 +738,26 @@
         const translations = {
             ru: {
                 "nav_title": "<span class='block text-white'>МСОО «Белорусская федерация армейского рукопашного боя</span><span class='block text-bpf-gold'>и современного панкратиона»</span>", "badge_official": "Официальная организация",
-                "hero_title": "Армейский <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-bpf-gold to-yellow-200'>рукопашный бой</span><span class='block mt-3 text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white/85'>и современный панкратион</span>",
-                "hero_desc": "Из армии — в большой спорт. Удары руками и ногами, броски, болевые и удушающие приёмы в одном поединке. Спорт, который воспитывает характер, дисциплину, смелость и уважение к сопернику.",
-                "action_title": "Готов к испытаниям?", "action_subtitle": "Присоединяйся к сильнейшим или изучи правила армейского рукопашного боя и панкратиона.",
+                "hero_title": "Армейский <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-bpf-gold to-yellow-200'>рукопашный бой</span>",
+                "hero_desc": "Из армии — в большой спорт. Удары руками и ногами, броски и болевые приёмы в одном поединке. Спорт, который воспитывает характер, дисциплину, смелость и уважение к сопернику.",
                 "stat_header": "Федерация в цифрах", "stat_sub": "Официальная статистика", "stat_clubs": "Клубов", "stat_tournaments": "Турниров", "stat_medals": "Медалей",
-                "btn_join": "Вступить сейчас", "btn_rules": "Правила спорта",
+                "btn_join": "Вступить", "btn_join_full": "Вступить в федерацию",
+                "rules_head": "Правила соревнований", "rules_all": "Все правила", "rl_time": "Время", "rl_gear": "Экипировка", "rl_score": "Оценки", "rl_win": "Победа", "rl_allowed": "Разрешено",
+                "arb_r1": "Юноши — 2 мин, юниоры и мужчины — 3 мин чистого времени. Финалы — 3 и 4 мин.",
+                "arb_r2": "Белое кимоно, красный или синий пояс, шлем-маска с решёткой, перчатки-краги, жилет, бандаж, щитки.",
+                "arb_r3": "Удар рукой: в голову — 2, в корпус — 1. Удар ногой: в голову — 3, в корпус — 2, по ногам — 1. Бросок — 1–3. Нокдаун — +3.",
+                "arb_r4": "По очкам или явным преимуществом: нокаут, два нокдауна, болевой приём, отказ соперника.",
+                "arb_more": "<li><b>Площадка:</b> 12×12 м, рабочая зона 8×8 м (для юношей 10×10 и 6×6 м), татами толщиной от 4 см.</li><li><b>Борьба:</b> на бросок в захвате или борьбу в партере — до 10 секунд. Болевой приём — только в партере, до 20 секунд.</li><li><b>Запрещено:</b> удары в пах, шею, затылок, спину и позвоночник, тычки в глаза; удушающие приёмы; захват за шлем и за шею двумя руками; бросок на голову; болевые в стойке, на шею, позвоночник и кисть; топающие удары по лежащему; атака после команды «Стоп».</li><li><b>Юноши:</b> удары ногой по сопернику в партере запрещены.</li><li><b>Наказания:</b> замечание — 1 балл сопернику, предупреждение — 2 балла; 5 замечаний или 3 предупреждения — дисквалификация.</li>",
+                "arb_src": "Источник: Правила военно-прикладного вида спорта «армейский рукопашный бой», утв. приказом Минспорта России от 17.10.2025 № 847.",
+                "pk_badge": "Международные правила UWW",
+                "pk_title": "Современный <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-bpf-gold to-yellow-200'>панкратион</span>",
+                "pk_desc": "Единоборство с древней историей и современными правилами. Удары руками и ногами, броски, борьба в стойке и партере, болевые и удушающие приёмы — без ударов в голову.",
+                "pk_r1": "До 17 лет — 3 раунда по 2 мин. До 15 лет — 2 раунда по 2 мин (+1 раунд при ничьей). Перерыв — 1 мин.",
+                "pk_r2": "Рашгард и шорты цвета угла (красный или синий), перчатки для панкратиона, щитки с защитой стопы, капа, бандаж.",
+                "pk_r3": "Удары руками, ногами и коленями по корпусу и ногам, броски, борьба в клинче и партере, болевые и удушающие приёмы.",
+                "pk_r4": "Сдача соперника, нокаут или остановка рефери, дисквалификация, решение судей по системе «10 очков за раунд».",
+                "pk_more": "<li><b>Площадка:</b> борцовский ковёр — круг 9 м: зона схватки 7 м, оранжевая зона пассивности 1 м, вокруг зона безопасности 1,5 м.</li><li><b>Запрещено:</b> любые удары в голову, удары локтями и головой; удары ногами и коленями по лежащему; топчущие удары; атаки в горло и пах; броски с падением соперника на голову или шею; болевые на позвоночник и кисть, «слайсеры», омоплата.</li><li><b>Болевые на ноги:</b> до 15 лет запрещены; до 17 лет разрешён только прямой рычаг голеностопа.</li><li><b>Пассивность:</b> после 20 секунд без действий рефери командует «Действуй!», затем поднимает спортсменов в стойку в центр ковра.</li><li><b>Возраст:</b> по правилам UWW панкратион проводится для спортсменов до 17 лет включительно; старше — по правилам любительского ММА.</li>",
+                "pk_src": "Источник: <a href='https://cdn.uww.org/2025-08/uww_pankration_rules_-_2025.08.pdf' target='_blank' rel='noopener' class='underline hover:text-bpf-gold'>International Pankration Rules &amp; Regulations, UWW, ред. август 2025</a>.", "btn_rules": "Правила спорта",
                 "hist_subtitle": "А вы знали?", "hist_title": "История армейского рукопашного боя", "hist1_mark": "СССР", "hist1_title": "Рождён в армии", "hist1_text": "АРБ появился в СССР как система подготовки военнослужащих. У его истоков стояли специалисты Воздушно-десантных войск при поддержке легендарного командующего ВДВ Василия Маргелова.", "hist2_title": "Первый чемпионат", "hist2_text": "В Каунасе прошёл первый чемпионат ВДВ по армейскому рукопашному бою. Эта дата считается официальным годом рождения АРБ.", "hist3_mark": "До MMA", "hist3_title": "Старше современного ММА", "hist3_text": "АРБ объединил элементы бокса, борьбы и восточных единоборств задолго до появления современных турниров ММА.", "hist4_title": "Из армии — в большой спорт", "hist4_text": "Изначально АРБ развивался среди военнослужащих, а с 1994 года начали проводить первенства среди юношей. Сегодня АРБ доступен и детям.", "hist_footer": "Спорт, который воспитывает <span class='text-bpf-gold'>характер, дисциплину, смелость и уважение к сопернику</span>", "tourney_title": "Расписание турниров",
                 "status_past": "Прошедший", "status_reg": "Регистрация", "status_upcoming": "Скоро",
                 "date_t0": "3–4 Окт 2026", "name_t0": "Чемпионат и первенство РБ по армейскому рукопашному бою", "loc_t0": "Беларусь, г. Минск", "date_t1": "13–15 Ноя 2026", "name_t1": "11 чемпионат мира", "loc_t1": "Греция, г. Патра",
@@ -731,18 +778,31 @@
                 "modal_join_title": "Заявка на вступление", "modal_join_desc": "Заполните форму ниже, и мы свяжемся с вами.",
                 "form_name": "ФИО", "form_name_ph": "Иванов Иван Иванович", "form_gender": "Пол", "form_gender_m": "Мужской", "form_gender_f": "Женский",
                 "form_age": "Возраст", "form_weight": "Вес (кг)", "form_phone": "Телефон", "form_agree": "Я согласен на обработку персональных данных согласно", "form_submit": "Отправить заявку",
-                "modal_rules_title": "Правила соревнований",
-                "modal_rules_text": "<h3 class='font-heading text-xl text-bpf-gold'>Армейский рукопашный бой</h3><p><strong>1. Суть вида спорта:</strong><br>Поединок в полный контакт, в котором сочетаются удары руками и ногами, броски, борьба в стойке и партере, болевые и удушающие приёмы. Соревнования проводятся по правилам Международной федерации армейского рукопашного боя.</p><p><strong>2. Экипировка:</strong><br>- Куртка и брюки, пояс красного или синего цвета.<br>- Шлем с металлической защитной решёткой.<br>- Перчатки (краги), защита голени и стопы, паховый бандаж, капа.</p><p><strong>3. Победа:</strong><br>По решению судей по сумме оценок за технические действия; досрочно — нокаутом, болевым или удушающим приёмом, явным преимуществом или отказом соперника.</p><p><strong>4. Запрещено:</strong><br>Удары в пах, затылок и позвоночник, тычки в глаза, укусы, захват за решётку шлема.</p><h3 class='font-heading text-xl text-bpf-gold pt-4 border-t border-white/10'>Современный панкратион</h3><p><strong>1. Дисциплины (Разделы):</strong><br>Соревнования по панкратиону (UWW) проводятся в двух дисциплинах:<br>- <em>Традиционный</em> — без ударов руками в голову. Разрешены удары ногами в голову и по корпусу.<br>- <em>Элитный</em> — полноконтактная версия, разрешающая удары руками и ногами в голову.</p><p><strong>2. Экипировка:</strong><br>- Шингарты (от 4 унций), позволяющие выполнять захваты.<br>- Рашгард (красного/синего цвета) и борцовские шорты.<br>- Защитная капа и паховый бандаж обязательны. Защита голени/шлем в зависимости от возраста.</p><p><strong>3. Начисление баллов:</strong><br>- <strong>1 балл:</strong> Удар рукой в корпус. Перевод в партер без отрыва от ковра.<br>- <strong>2 балла:</strong> Удар ногой в корпус. Бросок с отрывом.<br>- <strong>3 балла:</strong> Удар ногой в голову. Высокоамплитудный бросок.</p><p><strong>4. Досрочная победа:</strong><br>Поединок может быть остановлен при нокауте (TKO), сдаче (болевой/удушающий) или явном техническом превосходстве (более 10 баллов разницы).</p><p><strong>5. Фолы:</strong><br>Запрещены удары в пах, затылок, позвоночник, колени. Запрещены тычки в глаза, кусание и удары коленями в голову в партере.</p>",
                 "privacy_title": "Политика обработки данных",
                 "privacy_text": "<p>Настоящая Политика разработана в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p><p><strong>Оператор персональных данных:</strong> МСОО «БЕЛОРУССКАЯ ФЕДЕРАЦИЯ АРМЕЙСКОГО РУКОПАШНОГО БОЯ И СОВРЕМЕННОГО ПАНКРАТИОНА», УНП 805003553, 220056, г. Минск, пр-т Независимости, д. 196, комн. 18.</p><p><strong>1. Цели обработки:</strong> Данные собираются исключительно в целях регистрации спортсменов в Федерации, организации соревнований и связи с заявителем.</p><p><strong>2. Объем обрабатываемых данных:</strong> Мы обрабатываем: ФИО, пол, возраст, вес, номер телефона. Данные предоставляются пользователем добровольно.</p><p><strong>3. Права субъекта данных:</strong> В соответствии со ст. 10-14 Закона № 99-З, вы имеете право: на отзыв согласия; на получение информации об обработке; на требование удаления персональных данных.</p>"
             },
             en: {
                 "nav_title": "<span class='block text-white'>Belarusian Federation of Army Hand-to-Hand Combat</span><span class='block text-bpf-gold'>and Modern Pankration</span>", "badge_official": "Official Organization",
-                "hero_title": "Army <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-bpf-gold to-yellow-200'>Hand-to-Hand Combat</span><span class='block mt-3 text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white/85'>and Modern Pankration</span>",
-                "hero_desc": "From the army to big sport. Punches, kicks, throws, joint locks and chokes in a single bout. A sport that builds character, discipline, courage and respect for the opponent.",
-                "action_title": "Ready for the challenge?", "action_subtitle": "Join the strongest or learn the rules of army hand-to-hand combat and pankration.",
+                "hero_title": "Army <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-bpf-gold to-yellow-200'>Hand-to-Hand Combat</span>",
+                "hero_desc": "From the army to big sport. Punches, kicks, throws and joint locks in a single bout. A sport that builds character, discipline, courage and respect for the opponent.",
                 "stat_header": "Federation in Numbers", "stat_sub": "Official Statistics", "stat_clubs": "Clubs", "stat_tournaments": "Tournaments", "stat_medals": "Medals",
-                "btn_join": "Join Now", "btn_rules": "Sport Rules",
+                "btn_join": "Join", "btn_join_full": "Join the federation",
+                "rules_head": "Competition rules", "rules_all": "Full rules", "rl_time": "Time", "rl_gear": "Equipment", "rl_score": "Scoring", "rl_win": "Victory", "rl_allowed": "Allowed",
+                "arb_r1": "Boys — 2 min, juniors and men — 3 min of net time. Finals — 3 and 4 min.",
+                "arb_r2": "White kimono, red or blue belt, helmet with a metal grille, gloves, protective vest, groin guard, shin guards.",
+                "arb_r3": "Punch: head — 2, body — 1. Kick: head — 3, body — 2, legs — 1. Throw — 1–3. Knockdown — +3.",
+                "arb_r4": "On points or by clear advantage: knockout, two knockdowns, joint lock, opponent's withdrawal.",
+                "arb_more": "<li><b>Area:</b> 12×12 m, working zone 8×8 m (for boys 10×10 and 6×6 m), tatami at least 4 cm thick.</li><li><b>Grappling:</b> up to 10 seconds for a throw from a grip or for ground fighting. Joint locks only on the ground, up to 20 seconds.</li><li><b>Prohibited:</b> strikes to the groin, neck, back of the head, back and spine, finger jabs to the eyes; chokes; grabbing the helmet or the neck with both hands; throwing onto the head; standing joint locks and locks on the neck, spine and wrist; stomping a downed opponent; attacking after the «Stop» command.</li><li><b>Boys:</b> kicks to an opponent on the ground are prohibited.</li><li><b>Penalties:</b> a remark gives the opponent 1 point, a warning — 2 points; 5 remarks or 3 warnings mean disqualification.</li>",
+                "arb_src": "Source: Rules of the military-applied sport «Army Hand-to-Hand Combat», approved by Order No. 847 of the Ministry of Sport of Russia, 17.10.2025.",
+                "pk_badge": "International UWW rules",
+                "pk_title": "Modern <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-bpf-gold to-yellow-200'>Pankration</span>",
+                "pk_desc": "A combat sport with ancient roots and modern rules. Punches and kicks, throws, standing and ground grappling, joint locks and chokes — with no strikes to the head.",
+                "pk_r1": "U17 — 3 rounds of 2 min. U15 and younger — 2 rounds of 2 min (+1 round if tied). 1-minute breaks.",
+                "pk_r2": "Rash guard and shorts in the corner colour (red or blue), pankration gloves, shin pads with foot protection, mouthguard, groin guard.",
+                "pk_r3": "Punches, kicks and knees to the body and legs, throws, clinch and ground grappling, joint locks and chokes.",
+                "pk_r4": "Submission, knockout or referee stoppage, disqualification, or judges' decision under the 10-point must system.",
+                "pk_more": "<li><b>Area:</b> wrestling mat — 9 m circle: 7 m fighting zone, 1 m orange passivity zone, 1.5 m safety border around it.</li><li><b>Prohibited:</b> any strikes to the head, elbows and headbutts; kicking or kneeing a grounded opponent; stomps; attacks to the throat and groin; throws landing the opponent on the head or neck; spinal and wrist locks, slicers, omoplata.</li><li><b>Leg locks:</b> banned up to U15; in U17 only the straight ankle lock is allowed.</li><li><b>Passivity:</b> after 20 seconds without action the referee calls «Action!», then restarts the athletes standing in the centre.</li><li><b>Age:</b> under UWW rules pankration is held for athletes aged 17 and under; older athletes compete under amateur MMA rules.</li>",
+                "pk_src": "Source: <a href='https://cdn.uww.org/2025-08/uww_pankration_rules_-_2025.08.pdf' target='_blank' rel='noopener' class='underline hover:text-bpf-gold'>International Pankration Rules &amp; Regulations, UWW, August 2025 edition</a>.", "btn_rules": "Sport Rules",
                 "hist_subtitle": "Did you know?", "hist_title": "History of Army Hand-to-Hand Combat", "hist1_mark": "USSR", "hist1_title": "Born in the Army", "hist1_text": "Army hand-to-hand combat emerged in the USSR as a training system for servicemen. It was founded by Airborne Forces specialists with the support of the legendary Airborne commander Vasily Margelov.", "hist2_title": "First Championship", "hist2_text": "The first Airborne Forces championship in army hand-to-hand combat was held in Kaunas. This year is considered the official birth year of the sport.", "hist3_mark": "Pre-MMA", "hist3_title": "Older than Modern MMA", "hist3_text": "It combined elements of boxing, wrestling and eastern martial arts long before modern MMA tournaments appeared.", "hist4_title": "From the Army to Big Sport", "hist4_text": "Originally practised by servicemen, since 1994 it has also held youth championships. Today it is open to children too.", "hist_footer": "A sport that builds <span class='text-bpf-gold'>character, discipline, courage and respect for the opponent</span>", "tourney_title": "Tournaments Schedule",
                 "status_past": "Completed", "status_reg": "Registration", "status_upcoming": "Upcoming",
                 "date_t0": "3–4 Oct 2026", "name_t0": "Belarus Championship in Army Hand-to-Hand Combat", "loc_t0": "Minsk, Belarus", "date_t1": "13–15 Nov 2026", "name_t1": "11th World Championship", "loc_t1": "Patras, Greece",
@@ -763,8 +823,6 @@
                 "modal_join_title": "Membership Application", "modal_join_desc": "Fill out the form below and we will contact you.",
                 "form_name": "Full Name", "form_name_ph": "John Doe", "form_gender": "Gender", "form_gender_m": "Male", "form_gender_f": "Female",
                 "form_age": "Age", "form_weight": "Weight (kg)", "form_phone": "Phone", "form_agree": "I agree to the processing of personal data according to the", "form_submit": "Submit Application",
-                "modal_rules_title": "Competition Rules",
-                "modal_rules_text": "<h3 class='font-heading text-xl text-bpf-gold'>Army Hand-to-Hand Combat</h3><p><strong>1. The sport:</strong><br>A full-contact bout combining punches and kicks, throws, standing and ground grappling, joint locks and chokes. Competitions are held under the rules of the International Federation of Army Hand-to-Hand Combat.</p><p><strong>2. Equipment:</strong><br>- Jacket and trousers, red or blue belt.<br>- Helmet with a metal face grille.<br>- Gloves, shin and instep guards, groin protector, mouthguard.</p><p><strong>3. Victory:</strong><br>By judges' decision on points for technical actions; early — by knockout, joint lock or choke, clear superiority, or the opponent's withdrawal.</p><p><strong>4. Prohibited:</strong><br>Strikes to the groin, back of the head and spine, eye pokes, biting, grabbing the helmet grille.</p><h3 class='font-heading text-xl text-bpf-gold pt-4 border-t border-white/10'>Modern Pankration</h3><p><strong>1. Disciplines:</strong><br>Pankration competitions (UWW) are held in two disciplines:<br>- <em>Traditional</em> — no punches to the head. Kicks to the head and all strikes to the body are allowed.<br>- <em>Elite</em> — full-contact version, allowing punches and kicks to the head.</p><p><strong>2. Equipment:</strong><br>- Gloves (min 4 oz) allowing for grappling.<br>- Rashguard (red/blue) and wrestling shorts.<br>- Mouthguard and groin protector are mandatory. Shin guards/headgear depending on age.</p><p><strong>3. Scoring:</strong><br>- <strong>1 point:</strong> Punch to the body. Takedown without lifting.<br>- <strong>2 points:</strong> Kick to the body. Throw lifting the opponent.<br>- <strong>3 points:</strong> Kick to the head. High-amplitude throw.</p><p><strong>4. Early Victory:</strong><br>A bout can be stopped via KO (TKO), submission (joint lock/choke), or clear technical superiority (over 10 points diff).</p><p><strong>5. Fouls:</strong><br>Strikes to the groin, back of the head, spine, and knees are prohibited. Eye pokes, biting, and knees to the head on the ground are forbidden.</p>",
                 "privacy_title": "Privacy Policy",
                 "privacy_text": "<p>This Policy is developed in accordance with the Law of the Republic of Belarus dated 07.05.2021 No. 99-Z 'On Personal Data Protection'.</p><p><strong>Data controller:</strong> Belarusian Federation of Army Hand-to-Hand Combat and Modern Pankration, payer ID 805003553, 196 Nezavisimosti Ave., room 18, Minsk 220056, Belarus.</p><p><strong>1. Purposes:</strong> Data is collected solely for registering athletes, organizing competitions, and communication.</p><p><strong>2. Scope:</strong> We process: Full Name, gender, age, weight, phone number. Provided voluntarily.</p><p><strong>3. Rights:</strong> In accordance with Art. 10-14 of Law No. 99-Z, you have the right to: withdraw consent; receive processing information; demand deletion.</p>"
             }
@@ -853,8 +911,7 @@
             });
 
             // Modals
-            document.getElementById('btn-join').addEventListener('click', () => toggleModal('modal-join', true));
-            document.getElementById('btn-rules').addEventListener('click', () => toggleModal('modal-rules', true));
+            document.querySelectorAll('.btn-join').forEach(b => b.addEventListener('click', () => toggleModal('modal-join', true)));
             document.getElementById('btn-privacy-footer').addEventListener('click', () => toggleModal('modal-privacy', true));
             document.getElementById('btn-privacy-inline').addEventListener('click', (e) => {
                 e.preventDefault();
