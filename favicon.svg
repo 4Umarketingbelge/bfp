@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><clipPath id="r"><rect width="64" height="64" rx="12"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#C8313E"/>
+    <rect y="43" width="64" height="21" fill="#4AA657"/>
+    <rect width="17" height="64" fill="#fff"/>
+    <rect x="1.5" width="2" height="64" fill="#C8313E"/>
+    <rect x="13.5" width="2" height="64" fill="#C8313E"/>
+    <g fill="#C8313E">
+      <polygon points="8.5,2 13,9 8.5,16 4,9"/>
+      <polygon points="8.5,18 13,25 8.5,32 4,25"/>
+      <polygon points="8.5,34 13,41 8.5,48 4,41"/>
+      <polygon points="8.5,50 13,57 8.5,64 4,57"/>
+    </g>
+    <g fill="#fff">
+      <polygon points="8.5,6 10.5,9 8.5,12 6.5,9"/>
+      <polygon points="8.5,22 10.5,25 8.5,28 6.5,25"/>
+      <polygon points="8.5,38 10.5,41 8.5,44 6.5,41"/>
+      <polygon points="8.5,54 10.5,57 8.5,60 6.5,57"/>
+    </g>
+  </g>
+</svg>
